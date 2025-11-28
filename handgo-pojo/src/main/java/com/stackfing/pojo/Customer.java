@@ -5,7 +5,7 @@ import lombok.Data;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import javax.persistence.MappedSuperclass;
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -39,4 +39,10 @@ public class Customer {
 	private Date updateTime;
 
 	private Date lastLogin;
+
+    // 会员等级相关字段
+    private String membershipLevel = "普通会员";
+    private BigDecimal totalConsumption = BigDecimal.ZERO;
+    private Date membershipExpireTime;
+    private String referralCode;
 }
